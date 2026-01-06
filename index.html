@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ledama Ian | Visionary Founder of Ian Web Solutions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&family=Outfit:wght@400;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <a href="https://wa.me/256749475947" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span>Ian Web Solutions Business</span>
+    </a>
+
+    <nav>
+        <div class="logo">IAN<span>SOLUTIONS</span></div>
+        <div class="nav-right">
+            <div id="mbale-clock">Mbale: 00:00:00</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Vision</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="hero-container">
+            <div class="hero-text">
+                <span class="badge">✨ Top-Tier Software Architect</span>
+                <h1>Building the <span class="gradient-text">Digital Future</span> from Mbale.</h1>
+                <p>I am <strong>Ledama Ian</strong>, an expert developer and the force behind <strong>Ian Web Solutions</strong>. I engineer high-performance systems and elegant websites that scale businesses.</p>
+                <div class="hero-btns">
+                    <a href="https://wa.me/256749475947" class="btn-primary">Business Inquiry</a>
+                    <a href="#about" class="btn-secondary">My Journey</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="blob-animation"></div>
+                <img src="profile.png.png" alt="Ledama Ian" class="main-img">
+                <div class="floating-badge">Software Engineer</div>
+            </div>
+        </div>
+    </header>
+    <div class="hero-image">
+    <div class="blob-animation"></div> <img src="profile.jpg.jpg" alt="Ledama Ian" class="main-img">
+    <div class="floating-badge">Software Engineer</div>
+</div>
+
+    <section id="stats">
+        <div class="stat-item">
+            <h2 class="counter" data-target="50">0</h2>
+            <p>Projects Done</p>
+        </div>
+        <div class="stat-item">
+            <h2 class="counter" data-target="100">0</h2>
+            <p>% Satisfaction</p>
+        </div>
+        <div class="stat-item">
+            <h2>UG</h2>
+            <p>Proudly Ugandan</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-tag">About the Founder</div>
+        <h2>From Sebei College to <span class="gradient-text">Global Impact</span></h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Academic Excellence</h3>
+                <p>Alumnus of <strong>Sebei College Tegeres</strong>. My foundation in discipline and logic started here, propelling me into world-class software engineering.</p>
+            </div>
+            <div class="about-card">
+                <h3>Mbale HQ</h3>
+                <p>Strategically based in <strong>Mbale</strong>. I am dedicated to digitizing African businesses with cutting-edge global technology.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-tag">Premium Services</div>
+        <h2>Crafting <span class="gradient-text">Excellence</span></h2>
+        <div class="services-grid">
+            <div class="s-card">
+                <i class="fas fa-code"></i>
+                <h3>Custom Software</h3>
+                <p>Bespoke software built to scale your business with 100% efficiency.</p>
+            </div>
+            <div class="s-card">
+                <i class="fas fa-rocket"></i>
+                <h3>Web Architecture</h3>
+                <p>Fast, secure, and SEO-optimized sites that convert users into customers.</p>
+            </div>
+            <div class="s-card">
+                <i class="fas fa-brain"></i>
+                <h3>IT Strategy</h3>
+                <p>Consulting for businesses looking to dominate their market through tech.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-box">
+            <h2>Ready to <span class="gradient-text">Innovate?</span></h2>
+            <p>Contact the visionary directly for consultations.</p>
+            <div class="contact-methods">
+                <a href="mailto:ledamaian25@gmail.com" class="email-link">ledamaian25@gmail.com</a>
+                <div class="whatsapp-container">
+                    <a href="https://wa.me/256749475947" class="wa-btn business">Business WhatsApp</a>
+                    <a href="https://wa.me/256773230519" class="wa-btn personal">Personal Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy;   2026 Ledama Ian | Web Developer.</p>
+    </footer>
+
+    <script>
+        // Mbale Clock
+        function updateTime() {
+            const clock = document.getElementById('mbale-clock');
+            const now = new Date();
+            clock.innerText = "Mbale: " + now.toLocaleTimeString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Project Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            counter.innerText = '0';
+            const updateCounter = () => {
+                const target = +counter.getAttribute('data-target');
+                const c = +counter.innerText;
+                const increment = target / 100;
+                if (c < target) {
+                    counter.innerText = `${Math.ceil(c + increment)}`;
+                    setTimeout(updateCounter, 20);
+                } else {
+                    counter.innerText = target + (target === 100 ? "%" : "+");
+                }
+            };
+            updateCounter();
+        });
+    </script>
+</body>
+</html>

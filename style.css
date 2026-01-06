@@ -1,0 +1,375 @@
+/* MASTER STYLESHEET: Ledama Ian Portfolio 
+   Theme: Modern Tech Dawn (Light Mode)
+*/
+
+:root {
+    --primary: #4361ee;       /* Vibrant Electric Blue */
+    --secondary: #7209b7;     /* Tech Purple */
+    --accent: #4cc9f0;        /* Sky Blue */
+    --light-bg: #f8faff;      /* Pearlescent White */
+    --white: #ffffff;
+    --text-dark: #2b2d42;     /* Deep Navy for text */
+    --text-muted: #64748b;    /* Slate for sub-text */
+    --whatsapp: #25d366;
+    --glass: rgba(255, 255, 255, 0.8);
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Navigation --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(67, 97, 238, 0.1);
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+#mbale-clock {
+    font-family: monospace;
+    background: #eef2ff;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: var(--primary);
+    font-weight: 700;
+    border: 1px solid rgba(67, 97, 238, 0.2);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary);
+}
+
+.nav-cta {
+    background: var(--primary);
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.2);
+}
+
+/* --- Hero Section --- */
+header {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background: radial-gradient(circle at top right, #eef2ff 0%, #f8faff 100%);
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(67, 97, 238, 0.1);
+    color: var(--primary);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 35px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 20px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+    padding: 18px 35px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.4s;
+    box-shadow: 0 10px 25px rgba(67, 97, 238, 0.25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(67, 97, 238, 0.4);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--primary);
+    padding: 18px 35px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: 700;
+    border: 2px solid var(--primary);
+    transition: 0.4s;
+}
+
+.btn-secondary:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* --- Image & Blob Animation --- */
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.main-img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Initial Organic Shape */
+    z-index: 2;
+    border: 10px solid var(--white);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+    animation: morphing 10s infinite alternate;
+}
+
+@keyframes morphing {
+    0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+    100% { border-radius: 70% 30% 46% 54% / 30% 29% 71% 70%; }
+}
+
+.blob-animation {
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    background: linear-gradient(45deg, rgba(67, 97, 238, 0.2), rgba(114, 9, 183, 0.2));
+    top: -5%;
+    left: -5%;
+    z-index: 1;
+    border-radius: 50%;
+    filter: blur(40px);
+}
+
+/* --- Stats & Counters --- */
+#stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 60px 8%;
+    background: var(--white);
+    margin: 40px 0;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+}
+
+.stat-item h2 {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.stat-item p {
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* --- Section Headers --- */
+.section-tag {
+    color: var(--primary);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* --- Cards (About & Services) --- */
+.about-grid, .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.about-card, .s-card {
+    background: var(--white);
+    padding: 45px;
+    border-radius: 25px;
+    border: 1px solid rgba(0,0,0,0.03);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.s-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(67, 97, 238, 0.1);
+    border-color: var(--primary);
+}
+
+.s-card i {
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 25px;
+}
+
+/* --- Contact Section --- */
+.contact-box {
+    background: var(--white);
+    padding: 80px 40px;
+    border-radius: 50px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.04);
+}
+
+.email-link {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    text-decoration: none;
+    display: block;
+    margin: 30px 0;
+    transition: 0.3s;
+}
+
+.email-link:hover {
+    color: var(--primary);
+}
+
+.wa-btn {
+    padding: 16px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-block;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.business {
+    background: var(--whatsapp);
+    color: var(--white);
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+}
+
+.personal {
+    border: 2px solid var(--whatsapp);
+    color: var(--whatsapp);
+}
+
+.wa-btn:hover {
+    transform: scale(1.05);
+}
+
+/* --- Floating WhatsApp Button --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background: var(--whatsapp);
+    color: var(--white);
+    padding: 15px 25px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    z-index: 1000;
+    font-weight: 700;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    transition: 0.4s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+/* --- Footer --- */
+footer {
+    padding: 50px 8%;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 968px) {
+    .hero-container { grid-template-columns: 1fr; text-align: center; }
+    .hero-text p { margin: 20px auto; }
+    .hero-btns { justify-content: center; }
+    .nav-right { display: none; } /* Simplified for mobile */
+}
